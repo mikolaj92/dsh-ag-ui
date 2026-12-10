@@ -38,7 +38,7 @@ Options live in the plugin row config (or env for standalone runs):
 | `contextWindowTokens` | `1000000` | Declared to OpenBot as `openbot.contextWindow` |
 | `maxPromptChars` | `60000` | Cap on the flattened prompt sent to `dsh` |
 | `runTimeoutMs` | `0` | Kill a run after this many ms (0 = never) |
-| `envFile` | `""` | Optional `KEY=VALUE` file merged into the spawned `dsh` env (provider keys, e.g. `OMNIROUTE_API_KEY`) |
+| `envFile` | `""` | Optional `KEY=VALUE` file merged into the spawned `dsh` env (provider keys, e.g. `CLI_PROXY_API_KEY`) |
 
 ## Use with OpenBot
 
