@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bramka DSH AG-UI",
+    "description": "Wystawia agentów DeepSeek Harness przez protokół AG-UI, by OpenBot i inni klienci AG-UI mogli rejestrować ich jako zdalne boty.",
+    "detail": "docs/DETAIL.md"
+  }
+}

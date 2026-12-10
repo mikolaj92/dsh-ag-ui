@@ -1,0 +1,11 @@
+- insert:
+    - id: dsh-ag-ui
+      name: "@mikolaj92/dsh-ag-ui"
+      config:
+        port: 4315
+        host: 0.0.0.0
+        apiKey: ""
+        profile: headless
+        dshBin: dsh
+        contextWindowTokens: 1000000
+        envFile: ""

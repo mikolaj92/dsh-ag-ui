@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH AG-UI gateway",
+    "description": "Exposes DeepSeek Harness agents over the AG-UI protocol so OpenBot and other AG-UI clients can register them as remote bots.",
+    "detail": "docs/DETAIL.md"
+  }
+}
