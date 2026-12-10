@@ -1,6 +1,6 @@
 {
   "name": "@mikolaj92/dsh-ag-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expose DeepSeek Harness agents over the AG-UI protocol so OpenBot (and any AG-UI client) can register them as remote bots",
   "type": "module",
   "license": "MIT",

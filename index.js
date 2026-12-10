@@ -186,17 +186,20 @@ function runDshTask(prompt, config, res, threadId, runId) {
         case "tool_result":
           send(res, event("TOOL_CALL_RESULT", { messageId: randomUUID(), toolCallId: ev.callId ?? "", content: ev.result ?? "" }));
           break;
-        case "final":
+        case "final": {
           openText();
-          // Close open messages first, then the terminal run event.
-          if (ev.error) {
+          // Close open messages first, then the terminal run event. headless
+          // reports failure as reason: { kind: "error", error: {...} }.
+          const err = ev.reason && ev.reason.kind === "error" ? ev.reason.error : null;
+          if (err) {
             finish(null);
-            send(res, event("RUN_ERROR", { message: String(ev.error.message ?? "run failed"), code: ev.error.code ?? "RUN_ERROR" }));
+            send(res, event("RUN_ERROR", { message: String(err.message ?? "run failed"), code: err.code ?? "RUN_ERROR" }));
           } else {
             finish(null);
             send(res, event("RUN_FINISHED", { result: { outcome: "success" } }));
           }
           break;
+        }
         default:
           break; // status / turn markers: nothing AG-UI needs
       }
@@ -343,6 +346,7 @@ if (process.argv[1] && process.argv[1].endsWith("index.js")) {
     profile: process.env.DSH_AGUI_PROFILE,
     dshBin: process.env.DSH_AGUI_DSH_BIN,
     contextWindowTokens: process.env.DSH_AGUI_CONTEXT_WINDOW_TOKENS,
+    envFile: process.env.DSH_AGUI_ENV_FILE,
   };
   const cfg = normalizeConfig(Object.fromEntries(Object.entries(fromEnv).filter(([, v]) => v !== undefined)));
   const server = createServer(cfg);
